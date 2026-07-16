@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>A Gift For You 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#FFFDF8;
+  color:#5A5047;
+  overflow-x:hidden;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.background{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(212,175,55,0.04)0%,transparent 50%),
+    radial-gradient(ellipse at 75% 80%, rgba(185,198,174,0.06)0%,transparent 50%),
+    radial-gradient(ellipse at 50% 60%, rgba(234,220,200,0.06)0%,transparent 60%),
+    linear-gradient(175deg,#FFFDF8 0%,#F8F2E8 35%,#F0E8D8 65%,#FFFDF8 100%);
+}
+.ambient{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden}
+.sparkle{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 30% 30%,#FFF9E6,rgba(212,175,55,0.3));
+  animation:sparkle var(--dur) var(--delay) ease-in-out infinite;
+}
+@keyframes sparkle{
+  0%,100%{opacity:0;transform:scale(0) translateZ(0)}
+  50%{opacity:1;transform:scale(1) translateZ(0)}
+}
+.falling-petal{
+  position:absolute;pointer-events:none;
+  border-radius:60% 0 55% 0;
+  animation:petalFall var(--dur) var(--delay) linear infinite;
+}
+@keyframes petalFall{
+  0%{transform:translateY(-8vh) translateX(0) rotate(0deg);opacity:0}
+  5%{opacity:var(--op,0.5)}
+  25%{transform:translateY(25vh) translateX(var(--sw1,-30px)) rotate(90deg)}
+  50%{transform:translateY(50vh) translateX(var(--sw2,30px)) rotate(200deg)}
+  75%{transform:translateY(75vh) translateX(var(--sw3,-20px)) rotate(320deg)}
+  95%{opacity:var(--op,0.5)}
+  100%{transform:translateY(108vh) translateX(var(--sw4,10px)) rotate(450deg);opacity:0}
+}
+
+.opening-screen{
+  position:relative;z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:20px;
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.opening-screen.hidden{
+  opacity:0;transform:scale(0.92);pointer-events:none;
+  position:absolute;top:0;left:0;width:100%;height:100%;
+}
+.gift-button{
+  position:relative;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,4vw,1.35rem);
+  font-weight:500;letter-spacing:0.03em;
+  color:#5A5047;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:60px;
+  padding:clamp(18px,4vw,28px) clamp(32px,7vw,56px);
+  cursor:pointer;
+  box-shadow:0 8px 32px rgba(212,175,55,0.12),0 2px 8px rgba(0,0,0,0.04),inset 0 1px 0 rgba(255,255,255,0.5);
+  animation:btnPulse 3s ease-in-out infinite;
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+  touch-action:manipulation;
+}
+.gift-button::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  animation:btnShine 4s ease-in-out infinite;
+}
+@keyframes btnShine{0%,100%{left:-100%}50%{left:100%}}
+@keyframes btnPulse{
+  0%,100%{box-shadow:0 8px 32px rgba(212,175,55,0.12),0 2px 8px rgba(0,0,0,0.04),inset 0 1px 0 rgba(255,255,255,0.5)}
+  50%{box-shadow:0 8px 48px rgba(212,175,55,0.25),0 2px 12px rgba(0,0,0,0.06),inset 0 1px 0 rgba(255,255,255,0.5)}
+}
+.gift-button:hover{transform:scale(1.04)}
+.gift-button:active{transform:scale(0.97)}
+.btn-icon{font-size:1.3em;line-height:1}
+
+.reveal-section{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  min-height:100vh;
+  padding:clamp(30px,6vw,60px) clamp(12px,3vw,24px) clamp(20px,4vw,40px);
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.8s ease 0.2s,transform 0.8s ease 0.2s;
+}
+.reveal-section.visible{opacity:1;transform:translateY(0)}
+
+.bouquet-wrapper{
+  position:relative;
+  width:clamp(320px,80vw,460px);
+  height:clamp(380px,90vw,520px);
+  margin:0 auto clamp(4px,1vw,12px);
+  flex-shrink:0;
+}
+.glow{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:clamp(200px,55vw,360px);height:clamp(200px,55vw,360px);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,0.15)0%,rgba(212,175,55,0.05)35%,transparent 65%);
+  opacity:0;transition:opacity 1.8s ease;pointer-events:none;
+}
+.glow.visible{opacity:1;animation:glowPulse 5s ease-in-out infinite}
+@keyframes glowPulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.7}
+  50%{transform:translate(-50%,-50%) scale(1.06);opacity:1}
+}
+@keyframes floatGentle{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+.bouquet-shadow{
+  position:absolute;bottom:5%;left:50%;transform:translateX(-50%);
+  width:clamp(160px,40vw,240px);height:clamp(30px,6vw,40px);
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,0.12)0%,transparent 70%);
+  opacity:0;transition:opacity 1s ease 1s;
+}
+.bouquet-shadow.visible{opacity:1}
+
+.flower-obj{
+  position:absolute;will-change:transform,opacity;backface-visibility:hidden;
+  --startX:0px;--startY:0px;--endX:0px;--endY:0px;
+  pointer-events:none;
+}
+.flower-obj .petal{
+  position:absolute;left:50%;bottom:50%;
+  transform-origin:50% 100%;
+  backface-visibility:hidden;
+}
+.flower-obj .center{
+  position:absolute;left:50%;top:50%;border-radius:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:inset -2px -3px 10px rgba(0,0,0,0.08),inset 3px 3px 8px rgba(255,255,255,0.5);
+}
+
+.white-rose .petal{background:linear-gradient(160deg,#FFFFFF 0%,#FEFCF8 12%,#F8F0E5 35%,#F0E5D5 60%,#E8D8C5 85%,#E0D0B8 100%)}
+.beige-rose .petal{background:linear-gradient(160deg,#F8F0E5 0%,#F0E5D5 15%,#E8D8C0 38%,#DDD0B8 62%,#D5C8A8 82%,#CCBFA0 100%)}
+.ivory-rose .petal{background:linear-gradient(160deg,#FFFFF5 0%,#FEFCF5 15%,#F8F0E0 40%,#F0E5D0 65%,#E8DCC5 85%,#E0D0B8 100%)}
+.peony-white .petal{background:linear-gradient(160deg,#FFFFFF 0%,#FFF8F2 15%,#FFF0E5 40%,#F8E8D8 65%,#F0DDCC 85%,#E8D5C0 100%)}
+
+.congrats-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,7vw,3.2rem);
+  font-weight:600;color:#D4AF37;
+  text-align:center;
+  margin-bottom:clamp(4px,1.5vw,10px);
+  opacity:0;transform:translateY(15px);
+  transition:opacity 0.5s ease,transform 0.5s ease;
+  text-shadow:0 2px 12px rgba(212,175,55,0.12);
+  line-height:1.2;
+}
+.congrats-title.visible{opacity:1;transform:translateY(0)}
+.name-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.15rem,4.5vw,1.8rem);
+  font-weight:400;font-style:italic;
+  color:#8A7E72;text-align:center;line-height:1.6;
+  margin-bottom:clamp(18px,4vw,36px);
+  opacity:0;transform:translateY(15px);
+  transition:opacity 0.8s ease 0.2s,transform 0.8s ease 0.2s;
+}
+.name-subtitle.visible{opacity:1;transform:translateY(0)}
+.glass-card{
+  max-width:clamp(300px,86vw,520px);width:100%;
+  background:rgba(255,255,255,0.32);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:clamp(14px,3.5vw,22px);
+  padding:clamp(20px,5vw,40px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.05),0 4px 16px rgba(212,175,55,0.05),inset 0 1px 0 rgba(255,255,255,0.5);
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.5s ease 0.1s,transform 0.5s ease 0.1s;
+}
+.glass-card.visible{opacity:1;transform:translateY(0)}
+.glass-card p{
+  font-family:'Poppins',sans-serif;
+  font-size:clamp(0.82rem,3vw,0.95rem);
+  font-weight:300;line-height:1.85;
+  color:#5A5047;text-align:center;
+  margin-bottom:clamp(10px,2.5vw,18px);
+}
+.glass-card p:last-of-type{margin-bottom:0}
+.glass-card .signature{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(0.95rem,3.2vw,1.15rem);
+  font-weight:500;font-style:italic;
+  color:#8A7E72;margin-top:clamp(6px,1.5vw,14px);
+}
+.glass-card .emoji-end{
+  font-size:clamp(1.3rem,4.5vw,1.8rem);
+  margin-top:clamp(10px,2.5vw,18px);
+  letter-spacing:0.3em;line-height:1;
+}
+.glass-card .text-gold{
+  color:#C4A050;
+  font-weight:400;
+}
+.glass-card .text-arabic{
+  direction:rtl;
+  font-family:'Poppins',sans-serif;
+  unicode-bidi:embed;
+}
+.glass-card .text-ltr{
+  direction:ltr;
+}
+.corner-decor{position:fixed;z-index:1;pointer-events:none;opacity:0.25}
+.corner-tl{top:-8px;left:-8px;width:160px;height:160px}
+.corner-tr{top:-8px;right:-8px;width:160px;height:160px;transform:rotate(90deg)}
+.corner-bl{bottom:-8px;left:-8px;width:160px;height:160px;transform:rotate(270deg)}
+.corner-br{bottom:-8px;right:-8px;width:160px;height:160px;transform:rotate(180deg)}
+@media(min-width:768px){.corner-decor{width:240px;height:240px;opacity:0.2}}
+@media(max-width:374px){
+  .gift-button{padding:14px 24px;font-size:0.9rem}
+  .bouquet-wrapper{width:280px;height:340px}
+  .glass-card{padding:16px}
+}
+@media(min-width:1024px){
+  .reveal-section{padding:60px 40px 100px}
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#FFFDF8}
+::-webkit-scrollbar-thumb{background:#DDD0BC;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="background"></div>
+
+<div class="corner-decor corner-tl"><svg viewBox="0 0 160 160" fill="none"><g opacity="0.6"><path d="M20,140 Q25,95 45,72 Q60,55 75,48 Q90,42 110,44" stroke="#B9C6AE" stroke-width="1.2" fill="none"/><path d="M35,130 Q40,100 55,82 Q68,68 80,60" stroke="#B9C6AE" stroke-width="0.8" fill="none"/><ellipse cx="72" cy="48" rx="10" ry="6" fill="#B9C6AE" opacity="0.25" transform="rotate(-20,72,48)"/><circle cx="60" cy="60" r="2.5" fill="#D4AF37" opacity="0.25"/></g></svg></div>
+<div class="corner-decor corner-tr"><svg viewBox="0 0 160 160" fill="none"><g opacity="0.6"><path d="M20,140 Q25,95 45,72 Q60,55 75,48 Q90,42 110,44" stroke="#B9C6AE" stroke-width="1.2" fill="none"/><ellipse cx="72" cy="48" rx="10" ry="6" fill="#B9C6AE" opacity="0.25" transform="rotate(-20,72,48)"/></g></svg></div>
+<div class="corner-decor corner-bl"><svg viewBox="0 0 160 160" fill="none"><g opacity="0.5"><path d="M140,20 Q135,65 115,88 Q100,105 85,112 Q70,118 50,116" stroke="#B9C6AE" stroke-width="1.2" fill="none"/><ellipse cx="88" cy="112" rx="8" ry="5.5" fill="#B9C6AE" opacity="0.2" transform="rotate(20,88,112)"/></g></svg></div>
+<div class="corner-decor corner-br"><svg viewBox="0 0 160 160" fill="none"><g opacity="0.5"><path d="M140,20 Q135,65 115,88 Q100,105 85,112 Q70,118 50,116" stroke="#B9C6AE" stroke-width="1.2" fill="none"/><ellipse cx="88" cy="112" rx="8" ry="5.5" fill="#B9C6AE" opacity="0.2" transform="rotate(20,88,112)"/></g></svg></div>
+
+<div class="ambient" id="ambient"></div>
+
+<section class="opening-screen" id="openingScreen">
+<button class="gift-button" id="giftButton" aria-label="Open your gift">
+<span>Open Your Gift, Sweety</span>
+<span style="font-size:0.85em;opacity:0.7">❤️</span>
+</button>
+</section>
+
+<section class="reveal-section" id="revealSection">
+<div class="bouquet-wrapper" id="bouquetWrapper">
+<div class="glow" id="glow"></div>
+<div class="bouquet-shadow" id="bouquetShadow"></div>
+<div id="bouquet" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:10"></div>
+</div>
+
+<h1 class="congrats-title" id="congratsTitle">🎓 Congratulations!</h1>
+
+<div class="glass-card" id="glassCard">
+<p><span class="text-gold">Sevgili arkadaşım</span> 🤍🎓</p>
+<p><span class="text-gold">Mezuniyetin kutlu olsun!</span> 🌸</p>
+<p class="text-arabic">بجد ألف مبروك يا صديقتي،<br>فرحتلك من كل قلبي. 🤍</p>
+<p class="text-arabic">إن شاء الله يكون التخرج ده بداية<br>لأجمل مرحلة في حياتك،<br>وربنا يحققلك كل أحلامك،<br>ويكتبلك النجاح والسعادة دايمًا.</p>
+<p><span class="text-gold">Seninle gurur duyuyorum.</span> 🤍</p>
+<p class="text-arabic">وربنا يديم ضحكتك،<br>ويوفقك في كل خطوة جاية. 🌷</p>
+</div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+  const rand=(a,b)=>Math.random()*(b-a)+a;
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+
+  const ambient=document.getElementById('ambient');
+  const opening=document.getElementById('openingScreen');
+  const btn=document.getElementById('giftButton');
+  const reveal=document.getElementById('revealSection');
+  const bouquet=document.getElementById('bouquet');
+  const glow=document.getElementById('glow');
+  const shadow=document.getElementById('bouquetShadow');
+  const cTitle=document.getElementById('congratsTitle');
+  const card=document.getElementById('glassCard');
+
+  let sparkleInt,petalInt;
+
+  function mkSparkle(){
+    const e=document.createElement('div');
+    e.className='sparkle';
+    const s=rand(2,5);
+    e.style.cssText=`width:${s}px;height:${s}px;left:${rand(1,99)}%;top:${rand(1,99)}%;--dur:${rand(2,4.5)}s;--delay:${rand(0,2)}s`;
+    ambient.appendChild(e);
+    setTimeout(()=>e.remove(),8000);
+  }
+  function startSparkles(){
+    for(let i=0;i<18;i++)mkSparkle();
+    sparkleInt=setInterval(()=>{if(ambient.children.length<40)mkSparkle()},350);
+  }
+
+  function mkPetal(){
+    const e=document.createElement('div');
+    e.className='falling-petal';
+    const s=rand(7,16);
+    const colors=['rgba(255,255,255,0.6)','rgba(248,242,232,0.5)','rgba(240,232,218,0.45)','rgba(200,210,190,0.35)','rgba(255,252,245,0.55)'];
+    e.style.cssText=`width:${s}px;height:${s*1.3}px;left:${rand(0,100)}%;background:${pick(colors)};--dur:${rand(8,14)}s;--delay:${rand(0,5)}s;--op:${rand(0.3,0.6)};--sw1:${rand(-50,50)}px;--sw2:${rand(-70,70)}px;--sw3:${rand(-50,50)}px;--sw4:${rand(-30,30)}px`;
+    ambient.appendChild(e);
+    setTimeout(()=>e.remove(),20000);
+  }
+  function startPetals(){
+    petalInt=setInterval(()=>{if(ambient.children.length<55)mkPetal()},320);
+  }
+
+  function createPetal(angle,w,h,gradient,idx){
+    const p=document.createElement('div');
+    p.className='petal';
+    const offX=idx%2===0?0:idx%3===0?-2:2;
+    const offY=idx%3===0?-1:0;
+    p.style.cssText=`
+      width:${w}px;height:${h}px;
+      margin-left:${-w/2+offX}px;
+      transform:rotate(${angle}deg) translateY(${offY}px);
+      border-radius:50% 50% 48% 52% / 58% 58% 42% 42%;
+      background:${gradient};
+      box-shadow:
+        inset -3px -5px 14px rgba(0,0,0,0.04),
+        inset 4px 4px 12px rgba(255,255,255,0.7),
+        3px 5px 14px rgba(0,0,0,0.06),
+        -1px -2px 8px rgba(255,255,255,0.3);
+      filter:blur(0.2px);
+    `;
+    return p;
+  }
+
+  function createCenter(r,gradient){
+    const c=document.createElement('div');
+    c.className='center';
+    c.style.cssText=`width:${r*2}px;height:${r*2}px;background:${gradient};`;
+    return c;
+  }
+
+  function makeRose(typeCls,size){
+    const c=document.createElement('div');
+    c.className='flower-obj '+typeCls;
+    const layers=[
+      {n:5,start:0,w:size*0.48,h:size*0.56,step:72},
+      {n:5,start:36,w:size*0.38,h:size*0.46,step:72},
+      {n:5,start:18,w:size*0.28,h:size*0.35,step:72},
+    ];
+    const baseGrads={
+      'white-rose':[
+        'linear-gradient(160deg,#FFFFFF 0%,#FEFCF8 12%,#F8F0E5 35%,#F0E5D5 60%,#E8D8C5 85%,#E0D0B8 100%)',
+        'linear-gradient(160deg,#FEFEFE 0%,#FFF8F0 15%,#FAF0E2 40%,#F0E5D2 65%,#E8DCC5 85%,#E0D0B5 100%)',
+        'linear-gradient(160deg,#FFFEFE 0%,#FFF5E8 18%,#F8ECD8 42%,#F0E0C8 68%,#E8D5B8 88%,#E0D0B0 100%)',
+      ],
+      'beige-rose':[
+        'linear-gradient(160deg,#F8F0E5 0%,#F0E5D5 15%,#E8D8C0 38%,#DDD0B8 62%,#D5C8A8 82%,#CCBFA0 100%)',
+        'linear-gradient(160deg,#F5EDE0 0%,#EDE2D0 18%,#E5D5BC 42%,#DCCFB5 65%,#D5C5A5 85%,#CBBDA0 100%)',
+        'linear-gradient(160deg,#F5EDE0 0%,#EADCC8 20%,#E0D0B5 45%,#D8C8A8 68%,#D0C0A0 88%,#C8B898 100%)',
+      ],
+      'ivory-rose':[
+        'linear-gradient(160deg,#FFFFF5 0%,#FEFCF5 15%,#F8F0E0 40%,#F0E5D0 65%,#E8DCC5 85%,#E0D0B8 100%)',
+        'linear-gradient(160deg,#FFFFF0 0%,#FFF8EE 18%,#FAEEDC 42%,#F0E2CC 65%,#E8D8C0 85%,#E0D0B5 100%)',
+        'linear-gradient(160deg,#FFFFF0 0%,#FFF5E5 20%,#F5E8D0 45%,#EDE0C5 70%,#E5D5B8 88%,#DCCCA8 100%)',
+      ],
+    };
+    const centerGrads={
+      'white-rose':'radial-gradient(circle at 40% 35%,#FFECD2,#FFE0B2)',
+      'beige-rose':'radial-gradient(circle at 40% 35%,#E8D4B8,#DCC8A8)',
+      'ivory-rose':'radial-gradient(circle at 40% 35%,#F0E0C8,#E8D8B8)',
+    };
+    const grads=baseGrads[typeCls]||baseGrads['white-rose'];
+    const cGrad=centerGrads[typeCls]||centerGrads['white-rose'];
+    layers.forEach((l,lIdx)=>{
+      for(let i=0;i<l.n;i++){
+        const a=l.start+i*l.step;
+        const sz=lIdx===0?1:lIdx===1?0.92:0.85;
+        const w=l.w*sz;
+        const h=l.h*sz;
+        const grad=grads[lIdx%grads.length];
+        c.appendChild(createPetal(a,w,h,grad,i+lIdx*l.n));
+      }
+    });
+    c.appendChild(createCenter(size*0.09,cGrad));
+    return c;
+  }
+
+  function makePeony(size){
+    const c=document.createElement('div');
+    c.className='flower-obj peony-white';
+    const lDefs=[
+      {n:6,start:0,w:0.44,h:0.50,step:60},
+      {n:6,start:30,w:0.36,h:0.42,step:60},
+      {n:6,start:15,w:0.28,h:0.34,step:60},
+      {n:5,start:7,w:0.20,h:0.26,step:72},
+    ];
+    const grads=[
+      'linear-gradient(160deg,#FFFFFF 0%,#FFF8F2 15%,#FFF0E5 40%,#F8E8D8 65%,#F0DDCC 85%,#E8D5C0 100%)',
+      'linear-gradient(160deg,#FEFEFE 0%,#FFF5EC 18%,#FFEDE0 42%,#F5E2D0 65%,#EDD8C5 85%,#E5D0BA 100%)',
+      'linear-gradient(160deg,#FFFFFF 0%,#FFF2E8 20%,#FEE8D8 45%,#F5DDC8 68%,#EDD0B8 88%,#E5C8B0 100%)',
+      'linear-gradient(160deg,#FFFFFE 0%,#FFEFE2 22%,#F8E0CE 48%,#F0D5BC 70%,#E8CAA8 90%,#E0C0A0 100%)',
+    ];
+    lDefs.forEach((l,lIdx)=>{
+      for(let i=0;i<l.n;i++){
+        const a=l.start+i*l.step;
+        const w=size*l.w;
+        const h=size*l.h;
+        const offX=lIdx%2===0?pick([-2,0,2]):0;
+        const offY=lIdx%3===0?-1:0;
+        const p=document.createElement('div');
+        p.className='petal';
+        p.style.cssText=`
+          width:${w}px;height:${h}px;
+          margin-left:${-w/2+offX}px;
+          transform:rotate(${a}deg) translateY(${offY}px);
+          border-radius:${pick([45,48,50,52])}% ${pick([48,50,52,55])}% ${pick([48,50,52])}% ${pick([48,50,52,55])}% / ${pick([55,58,60,62])}% ${pick([55,58,60,62])}% ${pick([38,40,42,45])}% ${pick([38,40,42,45])}%;
+          background:${grads[lIdx%grads.length]};
+          box-shadow:
+            inset -2px -4px 12px rgba(0,0,0,0.04),
+            inset 3px 3px 10px rgba(255,255,255,0.65),
+            2px 4px 12px rgba(0,0,0,0.05),
+            -1px -2px 6px rgba(255,255,255,0.3);
+          filter:blur(0.2px);`;
+        c.appendChild(p);
+      }
+    });
+    c.appendChild(createCenter(size*0.08,'radial-gradient(circle at 40% 35%,#FFECD2,#F0D8B8)'));
+    return c;
+  }
+
+  function makeBabyBreath(size){
+    const c=document.createElement('div');
+    c.className='flower-obj babys-breath';
+    const dots=[
+      {x:0,y:-size*0.35,r:0.08},
+      {x:-size*0.2,y:-size*0.28,r:0.07},
+      {x:size*0.2,y:-size*0.28,r:0.07},
+      {x:-size*0.32,y:-size*0.15,r:0.065},
+      {x:size*0.32,y:-size*0.15,r:0.065},
+      {x:-size*0.18,y:-size*0.08,r:0.06},
+      {x:size*0.18,y:-size*0.08,r:0.06},
+      {x:-size*0.1,y:-size*0.18,r:0.055},
+      {x:size*0.1,y:-size*0.18,r:0.055},
+      {x:0,y:-size*0.12,r:0.05},
+      {x:-size*0.25,y:-size*0.05,r:0.05},
+      {x:size*0.25,y:-size*0.05,r:0.05},
+      {x:-size*0.1,y:-0,r:0.045},
+      {x:size*0.1,y:-0,r:0.045},
+      {x:0,y:-size*0.25,r:0.06},
+    ];
+    dots.forEach(d=>{
+      const e=document.createElement('div');
+      e.style.cssText=`
+        position:absolute;left:50%;top:50%;
+        width:${d.r*2*size}px;height:${d.r*2*size}px;
+        margin-left:${d.x-d.r*size}px;margin-top:${d.y-d.r*size}px;
+        border-radius:50%;
+        background:radial-gradient(circle at 35% 30%,#FFFFFF,#F0F0EE);
+        box-shadow:0 1px 4px rgba(0,0,0,0.1),inset 0 1px 2px rgba(255,255,255,0.5);
+      `;
+      c.appendChild(e);
+    });
+    const stem=document.createElement('div');
+    stem.style.cssText=`
+      position:absolute;left:50%;top:50%;margin-left:-0.5px;margin-top:${size*0.1}px;
+      width:1px;height:${size*0.35}px;
+      background:linear-gradient(to bottom,#B9C6AE,rgba(185,198,174,0.2));
+      border-radius:1px;opacity:0.4;`;
+    c.appendChild(stem);
+    return c;
+  }
+
+  function makeEucalyptus(size){
+    const c=document.createElement('div');
+    c.className='flower-obj eucalyptus';
+    const stem=document.createElement('div');
+    stem.style.cssText=`
+      position:absolute;left:50%;top:5%;width:1.5px;height:${size*0.75}px;
+      margin-left:-0.75px;
+      background:linear-gradient(to bottom,#8FA882,rgba(143,168,130,0.2));
+      border-radius:1px;opacity:0.5;`;
+    c.appendChild(stem);
+    const leaves=[
+      {x:-8,y:12,w:18,h:10,rot:-25},
+      {x:8,y:20,w:18,h:10,rot:25},
+      {x:-7,y:32,w:16,h:9,rot:-20},
+      {x:7,y:40,w:16,h:9,rot:20},
+      {x:-6,y:52,w:14,h:8,rot:-15},
+      {x:6,y:60,w:12,h:7,rot:15},
+      {x:-5,y:72,w:10,h:6,rot:-10},
+      {x:5,y:80,w:8,h:5,rot:10},
+    ];
+    leaves.forEach(l=>{
+      const e=document.createElement('div');
+      e.style.cssText=`
+        position:absolute;left:50%;top:${l.y/size*100}%;
+        width:${l.w}px;height:${l.h}px;
+        margin-left:${l.x-l.w/2}px;
+        border-radius:50%;
+        background:linear-gradient(145deg,#B9C6AE 0%,#A8B89C 50%,#9AAC8E 100%);
+        transform:rotate(${l.rot}deg);
+        box-shadow:inset -2px -2px 6px rgba(0,0,0,0.1),inset 2px 2px 6px rgba(255,255,255,0.15),1px 2px 6px rgba(0,0,0,0.08);
+        opacity:0.7;
+      `;
+      c.appendChild(e);
+    });
+    return c;
+  }
+
+  const layout=[
+    // White roses (8)
+    {type:'rose',cls:'white-rose',sz:90,x:0,y:-40,z:7},
+    {type:'rose',cls:'white-rose',sz:80,x:-36,y:-12,z:5},
+    {type:'rose',cls:'white-rose',sz:80,x:36,y:-12,z:5},
+    {type:'rose',cls:'white-rose',sz:72,x:-18,y:18,z:4},
+    {type:'rose',cls:'white-rose',sz:72,x:18,y:18,z:4},
+    {type:'rose',cls:'white-rose',sz:68,x:-48,y:10,z:3},
+    {type:'rose',cls:'white-rose',sz:68,x:48,y:10,z:3},
+    {type:'rose',cls:'white-rose',sz:60,x:-30,y:40,z:2},
+    // Beige roses (5)
+    {type:'rose',cls:'beige-rose',sz:75,x:0,y:-50,z:9},
+    {type:'rose',cls:'beige-rose',sz:70,x:-42,y:-30,z:6},
+    {type:'rose',cls:'beige-rose',sz:70,x:42,y:-30,z:6},
+    {type:'rose',cls:'beige-rose',sz:62,x:-55,y:-5,z:2},
+    {type:'rose',cls:'beige-rose',sz:62,x:55,y:-5,z:2},
+    // Ivory roses (4)
+    {type:'rose',cls:'ivory-rose',sz:76,x:-20,y:-35,z:8},
+    {type:'rose',cls:'ivory-rose',sz:76,x:20,y:-35,z:8},
+    {type:'rose',cls:'ivory-rose',sz:65,x:-10,y:35,z:3},
+    {type:'rose',cls:'ivory-rose',sz:65,x:10,y:35,z:3},
+    // White peonies (3)
+    {type:'peony',sz:82,x:0,y:-10,z:10},
+    {type:'peony',sz:72,x:-32,y:22,z:4},
+    {type:'peony',sz:72,x:32,y:22,z:4},
+    // Baby's breath (3)
+    {type:'baby',sz:65,x:-58,y:-35,z:1},
+    {type:'baby',sz:65,x:58,y:-35,z:1},
+    {type:'baby',sz:55,x:-50,y:-50,z:0},
+    // Eucalyptus (4)
+    {type:'eu',sz:80,x:-68,y:5,z:1,rot:-30},
+    {type:'eu',sz:80,x:68,y:5,z:1,rot:30},
+    {type:'eu',sz:65,x:-56,y:-48,z:0,rot:-40},
+    {type:'eu',sz:65,x:56,y:-48,z:0,rot:40},
+  ];
+
+  // 27 flowers
+
+  const flowers=[];
+
+  function buildBouquet(){
+    bouquet.innerHTML='';
+    flowers.length=0;
+    layout.forEach((f,i)=>{
+      let el;
+      if(f.type==='rose') el=makeRose(f.cls,f.sz);
+      else if(f.type==='peony') el=makePeony(f.sz);
+      else if(f.type==='baby') el=makeBabyBreath(f.sz);
+      else el=makeEucalyptus(f.sz);
+      el.style.width=f.sz+'px';
+      el.style.height=f.sz+'px';
+
+      const edge=pick(['top','bottom','left','right']);
+      let sx,sy,ex,ey,srot;
+      const ww=window.innerWidth;
+      const wh=window.innerHeight;
+      if(edge==='top'){sx=rand(-ww*0.5,ww*1.5);sy=rand(-wh*0.8,-wh*0.1)}
+      else if(edge==='bottom'){sx=rand(-ww*0.5,ww*1.5);sy=rand(wh*1.1,wh*1.8)}
+      else if(edge==='left'){sx=rand(-ww*0.8,-ww*0.1);sy=rand(-wh*0.3,wh*1.3)}
+      else{sx=rand(ww*1.1,ww*1.8);sy=rand(-wh*0.3,wh*1.3)}
+      ex=f.x;ey=f.y;
+      srot=rand(-180,180);
+
+      const dur=rand(1.8,3.2);
+      const delay=rand(0,0.9);
+
+      el.style.cssText+=`
+        left:50%;top:50%;
+        margin-left:${-f.sz/2+ex}px;
+        margin-top:${-f.sz/2+ey}px;
+        z-index:${f.z};
+        transform:translate(${sx}px,${sy}px) rotate(${srot}deg) scale(0.15);
+        opacity:0;
+        transition:transform ${dur}s cubic-bezier(0.23,1,0.32,1) ${delay}s,opacity ${Math.min(0.5,dur*0.2)}s ease ${delay}s;
+      `;
+      el.dataset.delay=delay;
+      el.dataset.dur=dur;
+      el.dataset.rot=f.rot||'0';
+      bouquet.appendChild(el);
+      flowers.push(el);
+    });
+  }
+
+  function animateBouquet(){
+    flowers.forEach(el=>{
+      const rot=el.dataset.rot||'0';
+      el.style.transform=`translate(0px,0px) rotate(${rot}deg) scale(1)`;
+      el.style.opacity='1';
+    });
+  }
+
+  btn.addEventListener('click',async function(){
+    btn.style.pointerEvents='none';
+    opening.classList.add('hidden');
+
+    await new Promise(r=>setTimeout(r,500));
+    reveal.classList.add('visible');
+    buildBouquet();
+
+    await new Promise(r=>setTimeout(r,100));
+
+    animateBouquet();
+
+    await new Promise(r=>setTimeout(r,4000));
+
+    await new Promise(r=>setTimeout(r,300));
+    glow.classList.add('visible');
+    shadow.classList.add('visible');
+    bouquet.style.animation='floatGentle 6s ease-in-out infinite 1s';
+    cTitle.classList.add('visible');
+    await new Promise(r=>setTimeout(r,250));
+    card.classList.add('visible');
+
+    setTimeout(()=>{for(let i=0;i<15;i++)mkSparkle()},500);
+  });
+
+  startSparkles();
+  startPetals();
+  for(let i=0;i<10;i++)mkPetal();
+})();
+</script>
+</body>
+</html>
